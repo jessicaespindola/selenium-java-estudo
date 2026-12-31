@@ -1,6 +1,6 @@
 # Selenium 4 com Java
 
-Projeto de estudo. As Semanas 1 a 3 estao concluidas. A etapa atual e a **Semana 4**: Actions API.
+Projeto de estudo. As Semanas 1 a 4 estao concluidas. A etapa atual e a **Semana 5**: Page Object Model.
 
 ## O que ja esta pronto nesta maquina
 
@@ -10,51 +10,38 @@ Projeto de estudo. As Semanas 1 a 3 estao concluidas. A etapa atual e a **Semana
 
 O Selenium Manager baixa o ChromeDriver sozinho. Nao configure `webdriver.chrome.driver`.
 
-## Semana 1 — o que foi estudado
+## Semanas 1 a 4
 
-Leia o [Getting started](https://www.selenium.dev/documentation/webdriver/getting_started/?lang=java).
+- Semana 1: primeiro script e teste JUnit
+- Semana 2: localizadores e interacoes
+- Semana 3: esperas
+- Semana 4: Actions API
 
-Arquivos:
+## Semana 5 — Page Object Model
 
-- `src/main/java/estudo/selenium/semana1/FirstScript.java`
-- `src/test/java/estudo/selenium/semana1/WebFormTest.java`
+Leia [Page object models](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
 
-## Semana 2 — localizadores e interacoes
-
-Leia [Locator strategies](https://www.selenium.dev/documentation/webdriver/elements/locators/?lang=java).
-
-Arquivos em `src/test/java/estudo/selenium/semana2/`.
-
-## Semana 3 — esperas
-
-Leia [Waiting strategies](https://www.selenium.dev/documentation/webdriver/waits/?lang=java).
-
-Arquivos em `src/test/java/estudo/selenium/semana3/`.
-
-## Semana 4 — Actions API
-
-Leia:
-
-- [Actions API](https://www.selenium.dev/documentation/webdriver/actions_api/?lang=java)
-- [Mouse](https://www.selenium.dev/documentation/webdriver/actions_api/mouse/?lang=java)
-- [Keyboard](https://www.selenium.dev/documentation/webdriver/actions_api/keyboard/?lang=java)
-- [Wheel](https://www.selenium.dev/documentation/webdriver/actions_api/wheel/?lang=java)
-
-`click()` e `sendKeys()` no elemento resolvem o caso simples. A Actions API controla mouse, teclado e scroll com mais precisao. Monte a cadeia e chame `perform()`.
+A pagina concentra locators e acoes. O teste so descreve o fluxo e faz as asserts.
 
 O que esta semana cobre:
 
-- Hover, double click, context click, drag and drop
-- `keyDown` / `keyUp` com `Keys.SHIFT`
-- `resetInputState()` quando tecla ou botao fica preso
-- `scrollToElement` e `scrollByAmount`
+- Uma classe por pagina: `LoginPage`, `SecurePage`, `WebFormPage`, `SubmittedFormPage`
+- `BasePage` com espera explicita
+- `DriverFactory` + `config.properties` (URL, headless, timeout, tamanho da janela)
+- Screenshot e HTML em `target/screenshots` quando o teste falha
 
 Arquivos:
 
-- `src/test/java/estudo/selenium/semana4/ChromeTest.java`
-- `MouseActionsTest.java` — hover, double click, context click, drag and drop
-- `KeyboardActionsTest.java` — SHIFT e resetInputState
-- `WheelActionsTest.java` — scroll ate o iframe e o footer
+- `src/main/resources/config.properties`
+- `src/main/java/estudo/selenium/semana5/`
+- `src/test/java/estudo/selenium/semana5/LoginPageTest.java`
+- `src/test/java/estudo/selenium/semana5/WebFormPageTest.java`
+
+Headless:
+
+```powershell
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana5.**" "-Dheadless=true"
+```
 
 ## Como rodar
 
@@ -70,18 +57,18 @@ Todos os testes:
 .\mvnw.cmd test
 ```
 
-So a Semana 4:
+So a Semana 5:
 
 ```powershell
-.\mvnw.cmd test "-Dtest=estudo.selenium.semana4.**"
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana5.**"
 ```
 
-## Exercicio da Semana 4
+## Exercicio da Semana 5
 
-1. Rode os testes da Semana 4.
-2. No hover de the-internet, passe o mouse no segundo avatar e abra o perfil `user2`.
-3. No teclado, digite `Ab` usando SHIFT so na primeira letra.
-4. No scroll, confirme que o iframe comeca fora da viewport e entra depois de `scrollToElement`.
-5. Explique por que a cadeia de Actions precisa de `perform()`.
+1. Rode os testes da Semana 5.
+2. Rode de novo com `"-Dheadless=true"` e confirme que passa sem abrir janela.
+3. Quebre `loginValidoAbreAreaSegura` de proposito e veja o PNG e o HTML em `target/screenshots`.
+4. Mova um locator do teste para a pagina, se ainda houver algum no teste.
+5. Explique por que o teste nao deve chamar `By.id("username")` direto.
 
-Quando isso estiver claro, a Semana 5 entra em Page Object Model.
+Quando isso estiver claro, a Semana 6 entra em WebDriver BiDi.
