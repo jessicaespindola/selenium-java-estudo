@@ -1,6 +1,6 @@
 # Selenium 4 com Java
 
-Projeto de estudo. As Semanas 1 e 2 estao concluidas. A etapa atual e a **Semana 3**: esperas.
+Projeto de estudo. As Semanas 1 a 3 estao concluidas. A etapa atual e a **Semana 4**: Actions API.
 
 ## O que ja esta pronto nesta maquina
 
@@ -12,16 +12,7 @@ O Selenium Manager baixa o ChromeDriver sozinho. Nao configure `webdriver.chrome
 
 ## Semana 1 — o que foi estudado
 
-Leia o [Getting started](https://www.selenium.dev/documentation/webdriver/getting_started/?lang=java) e acompanhe os oito comandos:
-
-1. Abrir o driver
-2. Navegar
-3. Ler informacao do browser
-4. Definir espera
-5. Encontrar elementos
-6. Agir
-7. Ler informacao do elemento
-8. Fechar com `quit()`
+Leia o [Getting started](https://www.selenium.dev/documentation/webdriver/getting_started/?lang=java).
 
 Arquivos:
 
@@ -30,35 +21,40 @@ Arquivos:
 
 ## Semana 2 — localizadores e interacoes
 
-Leia:
+Leia [Locator strategies](https://www.selenium.dev/documentation/webdriver/elements/locators/?lang=java).
 
-- [Locator strategies](https://www.selenium.dev/documentation/webdriver/elements/locators/?lang=java)
-- [Alerts](https://www.selenium.dev/documentation/webdriver/interactions/alerts/?lang=java)
-- [Frames](https://www.selenium.dev/documentation/webdriver/interactions/frames/?lang=java)
-- [Windows](https://www.selenium.dev/documentation/webdriver/interactions/windows/?lang=java)
-
-Arquivos em `src/test/java/estudo/selenium/semana2/`:
-
-- `ChromeTest.java`, `LocatorsTest.java`, `RelativeLocatorTest.java`
-- `FormControlsTest.java`, `AlertsFramesWindowsTest.java`, `LoginTest.java`
+Arquivos em `src/test/java/estudo/selenium/semana2/`.
 
 ## Semana 3 — esperas
 
 Leia [Waiting strategies](https://www.selenium.dev/documentation/webdriver/waits/?lang=java).
 
-O problema: a pagina ainda nao esta pronta e o Selenium age cedo demais. `Thread.sleep` chuta um tempo. Implicit wait, `WebDriverWait` e `FluentWait` esperam uma condicao.
+Arquivos em `src/test/java/estudo/selenium/semana3/`.
 
-Regras desta semana:
+## Semana 4 — Actions API
 
-- Implicit wait vale para a sessao inteira e so espera o elemento existir
-- Explicit wait espera uma condicao: visivel, clicavel, texto, invisivel
-- Fluent wait e um explicit wait com polling e excecoes ignoradas
-- Nao misture implicit wait com explicit wait
+Leia:
+
+- [Actions API](https://www.selenium.dev/documentation/webdriver/actions_api/?lang=java)
+- [Mouse](https://www.selenium.dev/documentation/webdriver/actions_api/mouse/?lang=java)
+- [Keyboard](https://www.selenium.dev/documentation/webdriver/actions_api/keyboard/?lang=java)
+- [Wheel](https://www.selenium.dev/documentation/webdriver/actions_api/wheel/?lang=java)
+
+`click()` e `sendKeys()` no elemento resolvem o caso simples. A Actions API controla mouse, teclado e scroll com mais precisao. Monte a cadeia e chame `perform()`.
+
+O que esta semana cobre:
+
+- Hover, double click, context click, drag and drop
+- `keyDown` / `keyUp` com `Keys.SHIFT`
+- `resetInputState()` quando tecla ou botao fica preso
+- `scrollToElement` e `scrollByAmount`
 
 Arquivos:
 
-- `src/test/java/estudo/selenium/semana3/ChromeTest.java` — Chrome sem implicit wait
-- `src/test/java/estudo/selenium/semana3/WaitsTest.java` — falha imediata, implicit, explicit, fluent, ExpectedConditions e AJAX
+- `src/test/java/estudo/selenium/semana4/ChromeTest.java`
+- `MouseActionsTest.java` — hover, double click, context click, drag and drop
+- `KeyboardActionsTest.java` — SHIFT e resetInputState
+- `WheelActionsTest.java` — scroll ate o iframe e o footer
 
 ## Como rodar
 
@@ -74,18 +70,18 @@ Todos os testes:
 .\mvnw.cmd test
 ```
 
-So a Semana 3:
+So a Semana 4:
 
 ```powershell
-.\mvnw.cmd test "-Dtest=estudo.selenium.semana3.**"
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana4.**"
 ```
 
-## Exercicio da Semana 3
+## Exercicio da Semana 4
 
-1. Rode os testes da Semana 3.
-2. Em `buscaImediataFalhaQuandoACaixaAindaNaoExiste`, explique por que `NoSuchElementException` aparece.
-3. No teste do campo revelado, troque `isDisplayed` por uma busca imediata e veja a falha.
-4. No carregamento AJAX, baixe o timeout de 10s para 1s e leia o erro do `WebDriverWait`.
-5. Explique por que implicit wait sozinho nao basta para o campo `#revealed`.
+1. Rode os testes da Semana 4.
+2. No hover de the-internet, passe o mouse no segundo avatar e abra o perfil `user2`.
+3. No teclado, digite `Ab` usando SHIFT so na primeira letra.
+4. No scroll, confirme que o iframe comeca fora da viewport e entra depois de `scrollToElement`.
+5. Explique por que a cadeia de Actions precisa de `perform()`.
 
-Quando isso estiver claro, a Semana 4 entra em Actions API.
+Quando isso estiver claro, a Semana 5 entra em Page Object Model.
