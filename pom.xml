@@ -8,7 +8,7 @@
     <artifactId>selenium-java-estudo</artifactId>
     <version>1.0.0</version>
     <name>Selenium 4 com Java</name>
-    <description>Projeto de estudo do Selenium 4 em Java, comecando pela Semana 1.</description>
+    <description>Projeto de estudo do Selenium 4 em Java.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

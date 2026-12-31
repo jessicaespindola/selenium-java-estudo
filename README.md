@@ -1,6 +1,6 @@
 # Selenium 4 com Java
 
-Projeto de estudo. A **Semana 1** esta concluida: ambiente, primeiro script e primeiro teste.
+Projeto de estudo. A **Semana 1** esta concluida. A etapa atual e a **Semana 2**: localizadores e interacoes.
 
 ## O que ja esta pronto nesta maquina
 
@@ -23,36 +23,64 @@ Leia o [Getting started](https://www.selenium.dev/documentation/webdriver/gettin
 7. Ler informacao do elemento
 8. Fechar com `quit()`
 
-Arquivos desta semana:
+Arquivos:
 
-- `src/main/java/estudo/selenium/semana1/FirstScript.java` — script solto, para ver o Chrome trabalhar
-- `src/test/java/estudo/selenium/semana1/WebFormTest.java` — o mesmo fluxo como teste JUnit 5
+- `src/main/java/estudo/selenium/semana1/FirstScript.java`
+- `src/test/java/estudo/selenium/semana1/WebFormTest.java`
+
+## Semana 2 — localizadores e interacoes
+
+Leia:
+
+- [Locator strategies](https://www.selenium.dev/documentation/webdriver/elements/locators/?lang=java)
+- [Alerts](https://www.selenium.dev/documentation/webdriver/interactions/alerts/?lang=java)
+- [Frames](https://www.selenium.dev/documentation/webdriver/interactions/frames/?lang=java)
+- [Windows](https://www.selenium.dev/documentation/webdriver/interactions/windows/?lang=java)
+
+O que esta semana cobre:
+
+- `By.id`, `By.name`, `By.cssSelector`, `By.xpath`, `By.linkText`
+- Relative locators: `above`, `below`
+- `click`, `sendKeys`, `clear`, `getText`, `getAttribute`, `isDisplayed`, `isSelected`, `isEnabled`
+- `Select`, checkbox, radio
+- Alert, prompt, iframe, nova aba
+- Login em um site de pratica
+
+Arquivos:
+
+- `src/test/java/estudo/selenium/semana2/ChromeTest.java` — abre e fecha o Chrome
+- `LocatorsTest.java` — o mesmo campo por id, name, CSS e XPath
+- `RelativeLocatorTest.java` — password abaixo do campo de texto
+- `FormControlsTest.java` — select, checkbox, radio, disabled, readonly
+- `AlertsFramesWindowsTest.java` — alert, prompt, iframe, aba
+- `LoginTest.java` — login em the-internet.herokuapp.com
 
 ## Como rodar
 
-No PowerShell, dentro desta pasta:
+Script da Semana 1:
 
 ```powershell
 .\mvnw.cmd -q compile exec:java
 ```
 
-O Chrome abre, preenche o formulario de exemplo do Selenium e fecha. No terminal aparece o titulo e a mensagem `Received!`.
-
-Para rodar o teste:
+Todos os testes:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-O teste passa quando o titulo e `Web form` e a mensagem e `Received!`.
+So a Semana 2:
 
-## Exercicios da Semana 1 — feitos
+```powershell
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana2.**"
+```
 
-1. Script e teste rodaram com sucesso.
-2. O texto enviado passou de `Selenium` para `Semana 1`. O formulario continua respondendo `Received!`.
-3. O locator `By.id("message")` foi trocado por um id inexistente. O Selenium lancou `NoSuchElementException`. A mudanca foi desfeita.
-4. Diferenca entre script e teste:
-   - `FirstScript` e um programa com `main`. Ele imprime o resultado e termina.
-   - `WebFormTest` e um teste JUnit 5. `@BeforeEach` abre o Chrome, `@Test` faz as asserts, `@AfterEach` fecha o browser mesmo se o teste falhar. O Maven (`.\mvnw.cmd test`) decide se passou ou falhou.
+## Exercicio da Semana 2
 
-Proximo passo: Semana 2 — localizadores CSS, XPath e relative locators.
+1. Rode os testes da Semana 2.
+2. Em `LocatorsTest`, ache o botao Submit por CSS e por XPath.
+3. Troque o relative locator para achar o textarea abaixo do password.
+4. No login, use uma senha errada e confira a mensagem de erro (`#flash`).
+5. Explique qual locator voce escolheria para o campo de texto do formulario e por que.
+
+Quando isso estiver claro, a Semana 3 entra em esperas explicitas.
