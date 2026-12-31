@@ -1,6 +1,6 @@
 # Selenium 4 com Java
 
-Projeto de estudo. As Semanas 1 a 4 estao concluidas. A etapa atual e a **Semana 5**: Page Object Model.
+Projeto de estudo. As Semanas 1 a 5 estao concluidas. A etapa atual e a **Semana 6**: WebDriver BiDi.
 
 ## O que ja esta pronto nesta maquina
 
@@ -10,38 +10,35 @@ Projeto de estudo. As Semanas 1 a 4 estao concluidas. A etapa atual e a **Semana
 
 O Selenium Manager baixa o ChromeDriver sozinho. Nao configure `webdriver.chrome.driver`.
 
-## Semanas 1 a 4
+## Semanas 1 a 5
 
 - Semana 1: primeiro script e teste JUnit
 - Semana 2: localizadores e interacoes
 - Semana 3: esperas
 - Semana 4: Actions API
+- Semana 5: Page Object Model
 
-## Semana 5 — Page Object Model
+## Semana 6 — WebDriver BiDi
 
-Leia [Page object models](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
+Leia:
 
-A pagina concentra locators e acoes. O teste so descreve o fluxo e faz as asserts.
+- [WebDriver BiDi](https://www.selenium.dev/documentation/webdriver/bidi/?lang=java)
+- [Console and logs](https://www.selenium.dev/documentation/guides/logging/?lang=java)
+- [Network interception](https://www.selenium.dev/documentation/guides/network/?lang=java)
 
-O que esta semana cobre:
+O WebDriver classico pergunta e espera a resposta. O BiDi abre um WebSocket: o browser avisa o teste quando aparece um `console.log`, um erro de JavaScript ou um request de rede.
 
-- Uma classe por pagina: `LoginPage`, `SecurePage`, `WebFormPage`, `SubmittedFormPage`
-- `BasePage` com espera explicita
-- `DriverFactory` + `config.properties` (URL, headless, timeout, tamanho da janela)
-- Screenshot e HTML em `target/screenshots` quando o teste falha
+Para ligar:
+
+```java
+options.setCapability("webSocketUrl", true);
+```
 
 Arquivos:
 
-- `src/main/resources/config.properties`
-- `src/main/java/estudo/selenium/semana5/`
-- `src/test/java/estudo/selenium/semana5/LoginPageTest.java`
-- `src/test/java/estudo/selenium/semana5/WebFormPageTest.java`
-
-Headless:
-
-```powershell
-.\mvnw.cmd test "-Dtest=estudo.selenium.semana5.**" "-Dheadless=true"
-```
+- `src/test/java/estudo/selenium/semana6/BidiChromeTest.java` — Chrome com BiDi
+- `ConsoleLogTest.java` — console.log, erro de JS e falha se houver console.error
+- `NetworkTest.java` — observa os requests do carregamento
 
 ## Como rodar
 
@@ -57,18 +54,18 @@ Todos os testes:
 .\mvnw.cmd test
 ```
 
-So a Semana 5:
+So a Semana 6:
 
 ```powershell
-.\mvnw.cmd test "-Dtest=estudo.selenium.semana5.**"
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana6.**"
 ```
 
-## Exercicio da Semana 5
+## Exercicio da Semana 6
 
-1. Rode os testes da Semana 5.
-2. Rode de novo com `"-Dheadless=true"` e confirme que passa sem abrir janela.
-3. Quebre `loginValidoAbreAreaSegura` de proposito e veja o PNG e o HTML em `target/screenshots`.
-4. Mova um locator do teste para a pagina, se ainda houver algum no teste.
-5. Explique por que o teste nao deve chamar `By.id("username")` direto.
+1. Rode os testes da Semana 6.
+2. Em `capturaConsoleLog`, troque o clique para `#consoleError` e leia o texto.
+3. Em `falhaSeAPaginaEmitirErroNoConsole`, clique em `#consoleError` e veja o teste falhar.
+4. Tire `webSocketUrl=true` e leia o erro.
+5. Explique a diferenca entre WebDriver classico e BiDi.
 
-Quando isso estiver claro, a Semana 6 entra em WebDriver BiDi.
+Quando isso estiver claro, a Semana 7 entra em Selenium Grid.
