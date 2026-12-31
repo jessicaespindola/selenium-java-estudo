@@ -1,6 +1,6 @@
 # Selenium 4 com Java
 
-Projeto de estudo. A **Semana 1** esta concluida. A etapa atual e a **Semana 2**: localizadores e interacoes.
+Projeto de estudo. As Semanas 1 e 2 estao concluidas. A etapa atual e a **Semana 3**: esperas.
 
 ## O que ja esta pronto nesta maquina
 
@@ -37,23 +37,28 @@ Leia:
 - [Frames](https://www.selenium.dev/documentation/webdriver/interactions/frames/?lang=java)
 - [Windows](https://www.selenium.dev/documentation/webdriver/interactions/windows/?lang=java)
 
-O que esta semana cobre:
+Arquivos em `src/test/java/estudo/selenium/semana2/`:
 
-- `By.id`, `By.name`, `By.cssSelector`, `By.xpath`, `By.linkText`
-- Relative locators: `above`, `below`
-- `click`, `sendKeys`, `clear`, `getText`, `getAttribute`, `isDisplayed`, `isSelected`, `isEnabled`
-- `Select`, checkbox, radio
-- Alert, prompt, iframe, nova aba
-- Login em um site de pratica
+- `ChromeTest.java`, `LocatorsTest.java`, `RelativeLocatorTest.java`
+- `FormControlsTest.java`, `AlertsFramesWindowsTest.java`, `LoginTest.java`
+
+## Semana 3 — esperas
+
+Leia [Waiting strategies](https://www.selenium.dev/documentation/webdriver/waits/?lang=java).
+
+O problema: a pagina ainda nao esta pronta e o Selenium age cedo demais. `Thread.sleep` chuta um tempo. Implicit wait, `WebDriverWait` e `FluentWait` esperam uma condicao.
+
+Regras desta semana:
+
+- Implicit wait vale para a sessao inteira e so espera o elemento existir
+- Explicit wait espera uma condicao: visivel, clicavel, texto, invisivel
+- Fluent wait e um explicit wait com polling e excecoes ignoradas
+- Nao misture implicit wait com explicit wait
 
 Arquivos:
 
-- `src/test/java/estudo/selenium/semana2/ChromeTest.java` — abre e fecha o Chrome
-- `LocatorsTest.java` — o mesmo campo por id, name, CSS e XPath
-- `RelativeLocatorTest.java` — password abaixo do campo de texto
-- `FormControlsTest.java` — select, checkbox, radio, disabled, readonly
-- `AlertsFramesWindowsTest.java` — alert, prompt, iframe, aba
-- `LoginTest.java` — login em the-internet.herokuapp.com
+- `src/test/java/estudo/selenium/semana3/ChromeTest.java` — Chrome sem implicit wait
+- `src/test/java/estudo/selenium/semana3/WaitsTest.java` — falha imediata, implicit, explicit, fluent, ExpectedConditions e AJAX
 
 ## Como rodar
 
@@ -69,18 +74,18 @@ Todos os testes:
 .\mvnw.cmd test
 ```
 
-So a Semana 2:
+So a Semana 3:
 
 ```powershell
-.\mvnw.cmd test "-Dtest=estudo.selenium.semana2.**"
+.\mvnw.cmd test "-Dtest=estudo.selenium.semana3.**"
 ```
 
-## Exercicio da Semana 2
+## Exercicio da Semana 3
 
-1. Rode os testes da Semana 2.
-2. Em `LocatorsTest`, ache o botao Submit por CSS e por XPath.
-3. Troque o relative locator para achar o textarea abaixo do password.
-4. No login, use uma senha errada e confira a mensagem de erro (`#flash`).
-5. Explique qual locator voce escolheria para o campo de texto do formulario e por que.
+1. Rode os testes da Semana 3.
+2. Em `buscaImediataFalhaQuandoACaixaAindaNaoExiste`, explique por que `NoSuchElementException` aparece.
+3. No teste do campo revelado, troque `isDisplayed` por uma busca imediata e veja a falha.
+4. No carregamento AJAX, baixe o timeout de 10s para 1s e leia o erro do `WebDriverWait`.
+5. Explique por que implicit wait sozinho nao basta para o campo `#revealed`.
 
-Quando isso estiver claro, a Semana 3 entra em esperas explicitas.
+Quando isso estiver claro, a Semana 4 entra em Actions API.
