@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Selenium - Formulario</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <a href="catalog.html">Voltar ao catalogo</a>
+  </header>
+  <main>
+    <h1>Contato</h1>
+    <form id="contact-form">
+      <label for="name">Nome</label>
+      <input id="name" name="name">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email">
+
+      <label for="message">Mensagem</label>
+      <textarea id="message" name="message" rows="4"></textarea>
+
+      <button id="send" type="submit">Enviar</button>
+      <p id="success" hidden></p>
+    </form>
+  </main>
+  <script>
+    if (!sessionStorage.getItem("user")) {
+      location.replace("login.html");
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const success = document.getElementById("success");
+      success.hidden = false;
+      success.textContent = "Mensagem enviada por " + name + ".";
+    });
+  </script>
+</body>
+</html>

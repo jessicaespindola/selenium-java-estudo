@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Selenium - Catalogo</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <strong id="welcome"></strong>
+    <nav>
+      <a id="open-form" href="form.html">Formulario</a>
+      <a id="logout" href="login.html">Sair</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Catalogo</h1>
+    <label for="search">Buscar</label>
+    <input id="search" placeholder="Nome do item">
+    <ul id="products">
+      <li class="product">ChromeDriver</li>
+      <li class="product">GeckoDriver</li>
+      <li class="product">Selenium Grid</li>
+      <li class="product">WebDriver BiDi</li>
+      <li class="product">Page Object</li>
+    </ul>
+    <p id="empty" hidden>Nenhum item encontrado.</p>
+  </main>
+  <script>
+    const user = sessionStorage.getItem("user");
+    if (!user) {
+      location.replace("login.html");
+    } else {
+      document.getElementById("welcome").textContent = "Ola, " + user;
+    }
+
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("user");
+    });
+
+    const products = [...document.querySelectorAll(".product")];
+    document.getElementById("search").addEventListener("input", (event) => {
+      const term = event.target.value.trim().toLowerCase();
+      let visible = 0;
+      products.forEach((item) => {
+        const match = item.textContent.toLowerCase().includes(term);
+        item.hidden = !match;
+        if (match) {
+          visible += 1;
+        }
+      });
+      document.getElementById("empty").hidden = visible > 0;
+      console.log("busca:" + term + " resultados:" + visible);
+    });
+  </script>
+</body>
+</html>

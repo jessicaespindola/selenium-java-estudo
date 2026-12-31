@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Selenium - Login</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <h1>Loja Selenium</h1>
+    <form id="login-form">
+      <label for="username">Usuario</label>
+      <input id="username" name="username" autocomplete="username">
+
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+
+      <button id="login" type="submit">Entrar</button>
+      <p id="error" hidden>Usuario ou senha invalidos.</p>
+    </form>
+  </main>
+  <script>
+    if (sessionStorage.getItem("user")) {
+      location.replace("catalog.html");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      if (username === "demo" && password === "selenium4") {
+        sessionStorage.setItem("user", username);
+        location.href = "catalog.html";
+        return;
+      }
+      document.getElementById("error").hidden = false;
+    });
+  </script>
+</body>
+</html>

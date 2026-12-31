@@ -1,0 +1,68 @@
+:root {
+  font-family: Segoe UI, sans-serif;
+  color: #1f2933;
+  background: #f4f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+header, main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+a {
+  color: #0b6e4f;
+}
+
+form, .card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+input, textarea, button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 16px;
+  background: #0b6e4f;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+#error, #success {
+  margin-top: 12px;
+}
+
+#error {
+  color: #b42318;
+}
+
+#success {
+  color: #0b6e4f;
+}
+
+ul {
+  padding-left: 18px;
+}
